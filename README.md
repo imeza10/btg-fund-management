@@ -2,6 +2,12 @@
 
 Angular 17+ single-page application for managing fund subscriptions and transactions.
 
+## 🎥 Demo en Video
+
+[![Video Demo](https://img.youtube.com/vi/pX6dyVEdaDo/maxresdefault.jpg)](https://youtu.be/pX6dyVEdaDo)
+
+**[Ver demo completo en YouTube](https://youtu.be/pX6dyVEdaDo)**
+
 ## Features
 
 - View available investment funds (FPV/FIC)
