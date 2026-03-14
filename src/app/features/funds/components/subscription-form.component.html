@@ -1,0 +1,70 @@
+<div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-lg max-w-md w-full p-6">
+    <h2 class="text-2xl font-bold mb-4">Subscribe to Fund</h2>
+    
+    <div class="mb-4 p-4 bg-gray-50 rounded-lg">
+      <p class="text-sm text-gray-600">Fund</p>
+      <p class="font-semibold">{{ fund.name }}</p>
+      <p class="text-sm text-gray-600 mt-2">Minimum Amount</p>
+      <p class="font-semibold text-btg-blue">{{ fund.minAmount | copCurrency }}</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="mb-4">
+        <label class="label">Amount</label>
+        <input type="number" 
+               formControlName="amount"
+               class="input"
+               [class.border-red-500]="form.get('amount')?.invalid && form.get('amount')?.touched"
+               (focus)="onAmountFocus()"
+               placeholder="Enter amount">
+        <p *ngIf="form.get('amount')?.hasError('required') && form.get('amount')?.touched" 
+           class="error-message">
+          Amount is required
+        </p>
+        <p *ngIf="form.get('amount')?.hasError('min') && form.get('amount')?.touched" 
+           class="error-message">
+          Minimum amount is {{ fund.minAmount | copCurrency }}
+        </p>
+        <p *ngIf="form.get('amount')?.hasError('max') && form.get('amount')?.touched" 
+           class="error-message">
+          Amount exceeds available balance
+        </p>
+      </div>
+
+      <div class="mb-6">
+        <label class="label">Notification Method</label>
+        <div class="flex gap-4">
+          <label class="flex items-center cursor-pointer">
+            <input type="radio" 
+                   formControlName="notificationMethod" 
+                   value="email"
+                   class="mr-2">
+            <span>Email</span>
+          </label>
+          <label class="flex items-center cursor-pointer">
+            <input type="radio" 
+                   formControlName="notificationMethod" 
+                   value="sms"
+                   class="mr-2">
+            <span>SMS</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button type="button" 
+                (click)="onCancel.emit()" 
+                class="btn btn-secondary flex-1">
+          Cancel
+        </button>
+        <button type="submit" 
+                [disabled]="form.invalid || isLoading"
+                [ngClass]="form.invalid || isLoading ? 'btn-primary btn-disabled' : 'btn-primary'"
+                class="btn flex-1">
+          {{ isLoading ? 'Processing...' : 'Confirm' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="card hover:shadow-lg transition-shadow">
+  <div class="flex items-start justify-between mb-4">
+    <div>
+      <h3 class="text-lg font-semibold text-gray-900">{{ fund.name }}</h3>
+      <span class="inline-block mt-2 px-3 py-1 text-xs font-semibold rounded-full"
+            [ngClass]="{
+              'bg-blue-100 text-blue-800': fund.category === 'FPV',
+              'bg-purple-100 text-purple-800': fund.category === 'FIC'
+            }">
+        {{ fund.category }}
+      </span>
+    </div>
+  </div>
+  
+  <div class="mb-4">
+    <p class="text-sm text-gray-600">Minimum Amount</p>
+    <p class="text-xl font-bold text-btg-blue">{{ fund.minAmount | copCurrency }}</p>
+  </div>
+  
+  <div class="flex gap-2">
+    <button *ngIf="!isSubscribed"
+            (click)="onSubscribe.emit()"
+            [disabled]="!canSubscribe"
+            [ngClass]="canSubscribe ? 'btn-primary' : 'btn-primary btn-disabled'"
+            class="btn flex-1">
+      Subscribe
+    </button>
+    <button *ngIf="isSubscribed"
+            (click)="onCancel.emit()"
+            class="btn btn-danger flex-1">
+      Cancel
+    </button>
+  </div>
+  
+  <p *ngIf="!canSubscribe && !isSubscribed" 
+     class="error-message text-center mt-2">
+    Insufficient balance
+  </p>
+</div>

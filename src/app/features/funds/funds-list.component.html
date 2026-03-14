@@ -1,0 +1,42 @@
+<div class="max-w-7xl mx-auto px-4 py-8">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Available Funds</h1>
+    <div class="flex items-center gap-2">
+      <span class="text-gray-600">Your Balance:</span>
+      <span class="text-2xl font-bold text-btg-blue">{{ userService.balance() | copCurrency }}</span>
+    </div>
+  </div>
+
+  <app-alert [message]="alertMessage()" [type]="alertType()"></app-alert>
+
+  <div *ngIf="isLoading()" class="py-12">
+    <app-loading-spinner></app-loading-spinner>
+  </div>
+
+  <div *ngIf="!isLoading()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <app-fund-card *ngFor="let fund of fundService.funds()"
+                   [fund]="fund"
+                   [isSubscribed]="fundService.isSubscribed(fund.id)"
+                   [canSubscribe]="userService.hasEnoughBalance(fund.minAmount)"
+                   (onSubscribe)="openSubscriptionForm(fund)"
+                   (onCancel)="cancelSubscription(fund)">
+    </app-fund-card>
+  </div>
+
+  <app-subscription-form *ngIf="selectedFund()"
+                         [fund]="selectedFund()!"
+                         [currentBalance]="userService.balance()"
+                         [isLoading]="isSubmitting()"
+                         (onSubmit$)="handleSubscription($event)"
+                         (onCancel)="closeSubscriptionForm()">
+  </app-subscription-form>
+
+  <app-confirm-modal *ngIf="confirmModalVisible()"
+                     [title]="confirmModalTitle()"
+                     [message]="confirmModalMessage()"
+                     confirmText="Yes, Cancel"
+                     cancelText="Go Back"
+                     (onConfirm)="confirmCancellation()"
+                     (onCancel)="closeConfirmModal()">
+  </app-confirm-modal>
+</div>

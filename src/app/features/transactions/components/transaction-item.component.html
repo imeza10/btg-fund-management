@@ -1,0 +1,39 @@
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors gap-3">
+  <div class="flex items-start gap-4 flex-1 min-w-0">
+    <div [ngClass]="{
+           'bg-green-100 text-green-600': transaction.type === 'subscription',
+           'bg-red-100 text-red-600': transaction.type === 'cancellation'
+         }"
+         class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+      <svg *ngIf="transaction.type === 'subscription'" 
+           class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+      </svg>
+      <svg *ngIf="transaction.type === 'cancellation'" 
+           class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+      </svg>
+    </div>
+    
+    <div class="flex-1 min-w-0">
+      <p class="font-semibold text-gray-900 truncate">{{ transaction.fundName }}</p>
+      <p class="text-sm text-gray-600 capitalize">{{ transaction.type }}</p>
+      <p *ngIf="transaction.notificationMethod" class="text-xs text-gray-500 mt-1">
+        Notification: {{ transaction.notificationMethod }}
+      </p>
+      <p class="text-xs text-gray-400 mt-1">
+        {{ transaction.timestamp | date:'short' }}
+      </p>
+    </div>
+  </div>
+  
+  <div class="text-right sm:text-right sm:ml-4 flex-shrink-0 self-end sm:self-auto">
+    <p [ngClass]="{
+         'text-green-600': transaction.type === 'subscription',
+         'text-red-600': transaction.type === 'cancellation'
+       }"
+       class="font-bold text-xl sm:text-lg whitespace-nowrap">
+      {{ transaction.type === 'subscription' ? '-' : '+' }}{{ transaction.amount | copCurrency }}
+    </p>
+  </div>
+</div>

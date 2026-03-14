@@ -1,0 +1,77 @@
+<div class="min-h-screen bg-gray-50">
+  <nav class="bg-btg-blue shadow-lg">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <h1 class="text-white text-xl md:text-2xl font-bold">BTG Pactual</h1>
+          <span class="ml-2 md:ml-3 text-gray-300 text-xs md:text-sm hidden sm:inline">Fund Management</span>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex space-x-4">
+          <a routerLink="/funds"
+             routerLinkActive="bg-btg-light-blue"
+             class="text-white px-4 py-2 rounded-md hover:bg-btg-light-blue transition-colors flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+            Funds
+          </a>
+          <a routerLink="/transactions"
+             routerLinkActive="bg-btg-light-blue"
+             class="text-white px-4 py-2 rounded-md hover:bg-btg-light-blue transition-colors flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+            </svg>
+            History
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button (click)="toggleMobileMenu()"
+                class="md:hidden text-white p-2 rounded-md hover:bg-btg-light-blue transition-colors focus:outline-none focus:ring-2 focus:ring-white">
+          <svg *ngIf="!mobileMenuOpen()" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg *ngIf="mobileMenuOpen()" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div *ngIf="mobileMenuOpen()" 
+           class="md:hidden pb-4 border-t border-btg-light-blue">
+        <div class="flex flex-col space-y-2 mt-4">
+          <a routerLink="/funds"
+             routerLinkActive="bg-btg-light-blue"
+             (click)="closeMobileMenu()"
+             class="text-white px-4 py-3 rounded-md hover:bg-btg-light-blue transition-colors flex items-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+            <span class="text-base font-medium">Funds</span>
+          </a>
+          <a routerLink="/transactions"
+             routerLinkActive="bg-btg-light-blue"
+             (click)="closeMobileMenu()"
+             class="text-white px-4 py-3 rounded-md hover:bg-btg-light-blue transition-colors flex items-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+            </svg>
+            <span class="text-base font-medium">Transaction History</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>
